@@ -105,6 +105,7 @@ export function pruefeZustand(roh: unknown, streng: boolean): Ergebnis {
       u: eins(o.u, ['g', 'ml']),
       s: text(o.s, 40),
       own: 1,
+      ...(typeof o.ean === 'string' && /^\d{8,14}$/.test(o.ean) ? { ean: o.ean } : {}),
       ...(o.por === undefined ? {} : { por: zahl(o.por, 0, 1) }),
       ...(o.weg === undefined ? {} : { weg: zahl(o.weg, 0, 1) }),
     };

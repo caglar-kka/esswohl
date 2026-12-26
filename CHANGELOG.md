@@ -1,5 +1,10 @@
 # Änderungen
 
+## 0.2.0 (Testfassung)
+
+- Barcode scannen (Android, Chrome) oder Nummer eintippen; Produktwerte von Open Food Facts
+- Werkzeuge aktualisiert: TypeScript 7.1.2, Vite 8.4.5, Playwright 1.66.1
+
 ## 0.1.0 (Testfassung)
 
 Erste Fassung.

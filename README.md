@@ -2,7 +2,7 @@
 
 [![Prüfen](https://github.com/caglar-kka/esswohl/actions/workflows/pruefen.yml/badge.svg)](https://github.com/caglar-kka/esswohl/actions/workflows/pruefen.yml)
 
-Eine kostenlose Ernährungs- und Bewegungs-App für Menschen ohne Vorkenntnisse. Du sagst dein Ziel, die App rechnet, schlägt Essen und Shakes vor und zeigt deinen Fortschritt. Ohne Konto, ohne Werbung, und deine Eingaben bleiben auf deinem Gerät.
+Eine kostenlose Ernährungs- und Bewegungs-App für Menschen ohne Vorkenntnisse. Du sagst dein Ziel, die App rechnet, schlägt Essen und Shakes vor und zeigt deinen Fortschritt. Ohne Konto, ohne Werbung, und deine Eingaben bleiben auf deinem Gerät. Die App läuft im Browser; eine Android-App ist geplant.
 
 **[App ausprobieren](https://esswohl.pages.dev)** (Testfassung, am besten auf dem Handy)
 
@@ -24,6 +24,7 @@ Die Bilder zeigen erfundene Beispielangaben. Die Shake-Fotos sind mit ChatGPT er
 - **Wochenplan und Einkaufsliste:** Mengen werden zusammengezählt, Vorhandenes wird berücksichtigt
 - **Tagebuch:** 231 Lebensmittel mit üblichen Portionen, eigene Lebensmittel (auch ändern und löschen) und eigene Rezepte, Favoriten
 - **Fortschritt und Bewegung:** Gewichtsverlauf, Wochenplan, Kraftübungen für zu Hause
+- **Barcode scannen:** auf Android mit Chrome per Kamera, sonst durch Eintippen der Nummer. Werte kommen von [Open Food Facts](https://world.openfoodfacts.org), werden vor dem Speichern geprüft und bleiben auf dem Gerät. Unbekannte Produkte trägst du selbst ein; beim nächsten Scan sind sie sofort da
 - **Diabetes-Einstellung:** passt Vorschläge und Hinweise an und rechnet keine Insulindosen
 - **Offline nutzbar** und auf dem Startbildschirm ablegbar, mit Sicherung als Datei
 
@@ -35,7 +36,7 @@ Die Bilder zeigen erfundene Beispielangaben. Die Shake-Fotos sind mit ChatGPT er
 | Oberfläche | Ohne Framework, keine Laufzeit-Abhängigkeiten |
 | Speicher | IndexedDB, nur auf dem Gerät |
 | Build | Vite mit Service Worker (`vite-plugin-pwa`) |
-| Tests | 71 Regeltests (Vitest), 6 Klickwege (Playwright) |
+| Tests | 78 Regeltests (Vitest), 8 Klickwege (Playwright) |
 | Betrieb | Statische Dateien auf Cloudflare Pages |
 
 Wie das Projekt aufgebaut ist und warum, steht in [docs/aufbau.md](docs/aufbau.md).
@@ -61,8 +62,9 @@ npm run test:browser               # Klickwege im Browser, nach dem Build
 
 ## Datenschutz und Sicherheit
 
-- Angaben, Tagebuch und Fotos liegen nur im Browser auf dem Gerät. Die App hat keinen Server, keine Cookies und keine Auswertung des Verhaltens. Beim Laden sieht der Hosting-Anbieter wie bei jeder Website technische Daten wie die IP-Adresse.
-- Jede Ausgabe läuft über eine Vorlage, die Eingaben maskiert. Eine strenge Content-Security-Policy sperrt fremden Code und fremde Server.
+- Angaben, Tagebuch und Fotos liegen nur im Browser auf dem Gerät. Die App hat keinen eigenen Server, keine Cookies und keine Auswertung des Verhaltens. Beim Laden sieht der Hosting-Anbieter wie bei jeder Website technische Daten wie die IP-Adresse.
+- Einzige Ausnahme: Wer ein neues Produkt per Barcode sucht, schickt die Nummer an Open Food Facts. Der Dienst sieht dabei auch die IP-Adresse. Angaben und Kamerabild werden nicht verschickt. Bereits gespeicherte Produkte brauchen keine Verbindung.
+- Jede Ausgabe läuft über eine Vorlage, die Eingaben maskiert. Eine strenge Content-Security-Policy sperrt fremden Code und alle fremden Server außer Open Food Facts.
 - Geladene Sicherungen werden vollständig geprüft, fehlerhafte werden abgelehnt.
 - Die Sicherungsdatei ist nicht verschlüsselt. Sie enthält auch Gesundheitsangaben.
 
@@ -74,12 +76,12 @@ EssWohl ist **kein Medizinprodukt und kein Ersatz für ärztlichen Rat**. Die Ap
 
 ## Stand und nächste Schritte
 
-Version 0.1.0, eine Testfassung. Offen sind:
+Version 0.2.0, eine Testfassung. Offen sind:
 
 - Tests auf verschiedenen echten Handys und mit Vorleseprogramm
 - Fachliche Prüfung des Diabetes-Bereichs und der Regeln ab 65 Jahren
 - Impressum und rechtlich geprüfter Datenschutztext
-- Später eine Android-Fassung
+- Eine Android-App; bis dahin läuft EssWohl auf Android als Web-App vom Startbildschirm
 - Für eine weitere Version geplant: KI, zum Beispiel um Essen per Foto zu erkennen
 
 ## Wie ich gearbeitet habe
@@ -94,4 +96,4 @@ Der Code steht unter der [MIT-Lizenz](LICENSE). Nährwerte, Bilder und Schriften
 
 ## English summary
 
-EssWohl is a free nutrition and exercise web app for beginners, with a German user interface. It calculates daily needs, suggests meals and shakes that respect allergies and diet, plans the week, builds a shopping list and tracks progress. All data stays on the device: no account, no backend, works offline. Built with strict TypeScript, no framework and no runtime dependencies, tested with Vitest and Playwright. Developed with AI assistance (Claude Code); product ideas, requirements and decisions are mine. It is a test version and not a medical device.
+EssWohl is a free nutrition and exercise web app for beginners, with a German user interface. It calculates daily needs, suggests meals and shakes that respect allergies and diet, plans the week, builds a shopping list and tracks progress. Data stays on the device: no account, no own backend, works offline. The only exception is the optional barcode lookup, which sends the barcode number to Open Food Facts. An Android app is planned. Built with strict TypeScript, no framework and no runtime dependencies, tested with Vitest and Playwright. Developed with AI assistance (Claude Code); product ideas, requirements and decisions are mine. It is a test version and not a medical device.

@@ -5,6 +5,7 @@ import { foto } from './fenster/foto';
 import { gericht } from './fenster/gericht';
 import { gewicht } from './fenster/gewicht';
 import { meinPlan } from './fenster/meinPlan';
+import { scannen } from './fenster/scannen';
 import { sicherung } from './fenster/sicherung';
 import { teilen } from './fenster/teilen';
 import { trinken } from './fenster/trinken';
@@ -33,7 +34,7 @@ export const registriereAlles = (): void =>
     // Zuerst: am neuen Tag wird der erste Klick verworfen
     tageswechsel,
     willkommen, einrichtung, hilfe, meinPlan, sicherung,
-    heute, tagebuch, eintragen, gericht, teilen, foto, bewegung, gewicht, trinken,
+    heute, tagebuch, eintragen, scannen, gericht, teilen, foto, bewegung, gewicht, trinken,
     ideenSeite, wochenplan, kochen, rezeptSeite, favoritenSeite, einkauf,
     fortschritt, bewegungsSeite, uebungen, wissen, diabetes, datenschutz,
   );

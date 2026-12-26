@@ -6,6 +6,7 @@ import { MEIDE } from '../../inhalte/regeln';
 import { ok } from '../../kern/ausschluss';
 import { khMax, khOk } from '../../kern/bedarf';
 import { iso, tagNummer } from '../../kern/datum';
+import type { Produkt } from '../../kern/barcode';
 import { loescheEigenes } from '../../kern/eigene';
 import { neueId } from '../../kern/kennung';
 import { sum } from '../../kern/mengen';
@@ -92,6 +93,7 @@ export function startFenster(): void {
   const knoepfe: Wahlknopf[] = [
     ...vorschlaege,
     ['find', 'search', 'Suchen', 'Lebensmittel, Gerichte und Shakes'],
+    ['scan', 'cam', 'Barcode scannen', 'Verpackte Produkte'],
     ['own', 'pen', 'Selbst eintragen', 'Von der Packung, selbst gekocht oder auswärts'],
     ['plusfav', 'heart', 'Deine Favoriten', 'Essen und Shakes mit Herz und eigene Rezepte'],
     ['tomix', 'swap', 'Was kann ich heute kochen?', 'Zutaten antippen, passende Rezepte sehen'],
@@ -243,20 +245,43 @@ let bearbeitet: string | null = null;
 
 const meine = (): [string, Lebensmittel][] => Object.entries(stand.daten.eigene).filter(([, f]) => !f.weg);
 
-function selbstFenster(art: 'pack' | 'por' = 'pack', name = '', id: string | null = null): void {
+/** Vorausgefüllte Werte, wenn das Fenster nach einem Barcode aufgeht */
+let barcode: { nummer: string; produkt: Produkt | null } | null = null;
+
+/** Schon einmal gescannt: gleich zur Menge, ohne nachzuschlagen */
+export function zeigeBekanntes(nummer: string): boolean {
+  const treffer = meine().find(([, f]) => f.ean === nummer);
+  if (treffer) mengenFenster(treffer[0]);
+  return !!treffer;
+}
+
+/** Werte zeigen, damit sie vor dem Speichern mit der Packung verglichen werden */
+export function ausBarcode(nummer: string, produkt: Produkt | null): void {
+  selbstFenster('pack', produkt?.name.slice(0, 40) ?? '', null, { nummer, produkt });
+}
+
+function barcodeHinweis(produkt: Produkt | null): Html {
+  if (!produkt) return html`<p class="note" style="margin-bottom:12px">Zu diesem Barcode gibt es keinen Eintrag. Schreib die Werte von der Packung ab.</p>`;
+  return html`<p class="note" style="margin-bottom:12px">Von <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener" style="color:inherit">Open Food Facts</a> (Lizenz ODbL), eingetragen von Freiwilligen. Vergleiche die Werte mit der Packung und ergänze, was fehlt. <b>Allergene prüft die App hier nicht.</b></p>`;
+}
+
+function selbstFenster(art: 'pack' | 'por' = 'pack', name = '', id: string | null = null, scan: typeof barcode = null): void {
   const pk = art === 'pack';
   bearbeitet = id;
+  barcode = scan;
   const alt = id ? stand.daten.eigene[id] : undefined;
-  const vorher = (k: (typeof FELDER)[number][0]): string =>
-    !alt ? (k === 'n' ? name : '') : k === 'n' ? alt.n : String(alt[k]).replace('.', ',');
+  const vorher = (k: (typeof FELDER)[number][0]): string => {
+    if (k === 'n') return alt?.n ?? name;
+    return String(alt?.[k] ?? scan?.produkt?.[k] ?? '').replace('.', ',');
+  };
   sheet(
     alt ? 'Lebensmittel ändern' : 'Selbst eintragen',
-    html`${!alt && html`<div class="seg" style="margin-bottom:14px">${(
+    html`${scan && barcodeHinweis(scan.produkt)}${!alt && !scan && html`<div class="seg" style="margin-bottom:14px">${(
       [
         ['pack', 'Von der Packung'],
         ['por', 'Selbst gekocht oder auswärts'],
       ] as const
-    ).map(([a, n]) => html`<button data-a="ownart" data-v="${a}" aria-pressed="${String(a === art)}">${n}</button>`)}</div>`}<p class="mut" style="margin-bottom:12px">${pk ? 'Die Werte stehen auf der Packung in der Spalte „je 100 g“.' : 'Name und Kalorien für deine Portion reichen. Schätzen ist in Ordnung.'}</p><div style="display:grid;gap:12px">${FELDER.map(([k, n], i) => html`<label>${n}${!pk && i > 1 && html` <span class="mut">freiwillig</span>`}<input id="o-${k}" value="${vorher(k)}" ${k === 'n' ? html`maxlength="40"` : html`inputmode="decimal"`}></label>`)}</div><p id="oerr" role="alert" style="font-weight:600;margin:12px 0"></p>${alt ? btn(pk ? 'saveown' : 'savepor', 'Änderung speichern') : pk ? btn('saveown', 'Weiter zur Menge') : btn('savepor', `Eintragen${fuer()}`)}${alt && html`<button class="link" style="display:block" data-a="owndel">Lebensmittel löschen</button>`}${!alt && meine().length > 0 && html`<button class="link" style="display:block" data-a="ownlist">Meine Lebensmittel ändern oder löschen</button>`}`,
+    ).map(([a, n]) => html`<button data-a="ownart" data-v="${a}" aria-pressed="${String(a === art)}">${n}</button>`)}</div>`}<p class="mut" style="margin-bottom:12px">${pk ? `Die Werte stehen auf der Packung in der Spalte „je 100 ${scan?.produkt?.u ?? 'g'}“.` : 'Name und Kalorien für deine Portion reichen. Schätzen ist in Ordnung.'}</p><div style="display:grid;gap:12px">${FELDER.map(([k, n], i) => html`<label>${n}${!pk && i > 1 && html` <span class="mut">freiwillig</span>`}<input id="o-${k}" value="${vorher(k)}" ${k === 'n' ? html`maxlength="40"` : html`inputmode="decimal"`}></label>`)}</div><p id="oerr" role="alert" style="font-weight:600;margin:12px 0"></p>${alt ? btn(pk ? 'saveown' : 'savepor', 'Änderung speichern') : pk ? btn('saveown', 'Weiter zur Menge') : btn('savepor', `Eintragen${fuer()}`)}${alt && html`<button class="link" style="display:block" data-a="owndel">Lebensmittel löschen</button>`}${!alt && !scan && meine().length > 0 && html`<button class="link" style="display:block" data-a="ownlist">Meine Lebensmittel ändern oder löschen</button>`}`,
   );
 }
 
@@ -348,7 +373,8 @@ function speichereEigenes(): void {
   }
   if (bearbeitet) return speichereAenderung(bearbeitet, o);
   const id = 'own' + neueId();
-  aendere((z) => (z.eigene[id] = neuesLebensmittel(o)));
+  const ausScan = barcode && { ean: barcode.nummer, u: barcode.produkt?.u ?? 'g' };
+  aendere((z) => (z.eigene[id] = { ...neuesLebensmittel(o), ...ausScan }));
   mengenFenster(id);
 }
 

@@ -1,6 +1,6 @@
 # Aufbau und Entscheidungen
 
-EssWohl ist eine Web-App ohne Server: Der Browser lädt einmal die Dateien, danach rechnet und speichert alles das Gerät selbst.
+EssWohl ist eine Web-App ohne Server: Der Browser lädt einmal die Dateien, danach rechnet und speichert alles das Gerät selbst. Einzige Ausnahme ist die Barcode-Suche bei Open Food Facts.
 
 ## Schichten
 
@@ -18,10 +18,12 @@ So lassen sich die Rechenregeln ohne Browser testen. Eine Änderung am Aussehen 
 | Entscheidung | Warum | Nachteil |
 |---|---|---|
 | Kein Konto, kein Server | Gewicht, Allergien und Diabetes sind Gesundheitsdaten. Was nicht übertragen wird, kann dort nicht verloren gehen. | Kein Abgleich zwischen Geräten, dafür eine Sicherungsdatei |
+| Barcode-Suche bei Open Food Facts, nur auf Knopfdruck | Produktwerte lassen sich nicht vollständig mitliefern | Nummer und IP-Adresse gehen an einen fremden Dienst, die Werte können lückenhaft sein |
+| Eingebauter Scanner des Browsers | Keine Zusatzbibliothek | Kamera nur dort, wo der Browser es kann, zum Beispiel Chrome auf Android |
 | TypeScript ohne Framework | Keine Laufzeit-Abhängigkeiten, wenig Wartung | Manches, was ein Framework mitbringt, ist selbst geschrieben |
 | IndexedDB statt `localStorage` | Platz für eigene Fotos | Mehr Code |
 | Vorlage `` html`…` `` maskiert jeden Wert | Eingaben können nicht als Code ausgeführt werden | Festes HTML muss ausdrücklich gekennzeichnet werden |
-| Strenge Content-Security-Policy | Zweiter Schutz: fremder Code und fremde Server sind gesperrt | Keine Inline-Skripte möglich |
+| Strenge Content-Security-Policy | Zweiter Schutz: fremder Code und fremde Server (außer Open Food Facts) sind gesperrt | Keine Inline-Skripte möglich |
 | Service Worker | Die App startet auch ohne Internet | Neue Fassungen brauchen einen Hinweis zum Neuladen |
 
 ## Grenzen bei Gesundheit

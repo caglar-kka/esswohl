@@ -31,7 +31,8 @@ Für neue Seiten vorhanden: `oberflaeche/karten.ts` (Gerichtkarten; `data-a="ope
   Kommentare nur bei nicht offensichtlichen Entscheidungen.
 - Ausgabe nur über die Vorlage `` html`…` ``. Sie maskiert jeden Wert. Ungeprüftes HTML nur für feste Texte aus `src/inhalte`.
 - Klicks: `data-a="aktion"` plus Daten-Attribute, ein Klick-Handler in `main.ts`. Keine Inline-Handler.
-- Keine Inline-Skripte und kein Laden von fremden Servern. Es gibt keine Netzwerkaufrufe.
+- Keine Inline-Skripte und kein Laden von fremden Servern. Einziger Netzwerkaufruf: die Barcode-Suche bei Open Food Facts
+  (`oberflaeche/openfoodfacts.ts`), nur auf Knopfdruck. Jede weitere Verbindung braucht eine Freigabe.
 - Einträge (Tagebuch, Einkauf, Rezepte, Bewegung) haben eine feste `id`. Nie über die Position ansprechen.
 - Nach jeder Änderung am Zustand wird gespeichert. Fehler beim Speichern sieht der Nutzer verständlich.
 - Gespeicherte Daten haben eine Versionsnummer. Neue Felder bekommen beim Laden einen Standardwert.

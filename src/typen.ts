@@ -29,6 +29,8 @@ export interface Lebensmittel {
   v?: string;
   /** selbst angelegt */
   own?: number;
+  /** Barcode, damit ein zweiter Scan dasselbe Lebensmittel findet */
+  ean?: string;
   /** in Portionen statt Gramm */
   por?: number;
   /** gelöscht: nirgends mehr anbieten, alte Einträge brauchen die Werte noch */
