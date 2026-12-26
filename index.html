@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#8c2a5a">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/symbole/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/symbole/favicon-64.png" type="image/png" sizes="64x64">
+    <link rel="apple-touch-icon" href="/symbole/apple-touch-icon-180.png">
+    <meta name="description" content="Essen, Shakes, Trinken und Bewegung. Einfach erklärt und passend zu dir.">
+    <meta name="apple-mobile-web-app-title" content="EssWohl">
+    <!-- Vorschau beim Teilen des Links. Die Adresse des Bildes muss vollständig sein. -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="EssWohl">
+    <meta property="og:description" content="Essen, Shakes, Trinken und Bewegung. Einfach erklärt und passend zu dir.">
+    <meta property="og:url" content="https://esswohl.pages.dev/">
+    <meta property="og:image" content="https://esswohl.pages.dev/symbole/vorschau.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <title>EssWohl</title>
+  </head>
+  <body>
+    <main id="app"></main>
+    <div id="hinweis" role="alert"></div>
+    <dialog id="dlg" aria-label="Fenster"></dialog>
+    <div id="toast" role="status"></div>
+    <div id="ansage" role="status"></div>
+    <div id="ban" role="alert"></div>
+    <input id="foto" type="file" accept="image/*" hidden>
+    <input id="datei" type="file" accept="application/json,.json" hidden>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

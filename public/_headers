@@ -1,0 +1,14 @@
+# Sicherheits-Header (werden mit dem Build nach dist kopiert). "npm run preview" setzt dieselben, siehe vite.config.ts.
+# Die App lädt nichts von fremden Adressen. Fotos kommen als data: oder blob:. Es gibt keine Inline-Skripte.
+# Die Vorlagen nutzen Stil-Attribute, darum nur dafür 'unsafe-inline' (style-src-attr).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Robots-Tag: noindex
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json

@@ -1,0 +1,146 @@
+{
+ "ei": [
+  55,
+  1,
+  "Ei",
+  "Eier"
+ ],
+ "wrap": [
+  62,
+  1,
+  "Wrap",
+  "Wraps"
+ ],
+ "broetchen": [
+  60,
+  0.5,
+  "Brötchen",
+  "Brötchen"
+ ],
+ "brot": [
+  50,
+  0,
+  "Scheibe",
+  "Scheiben"
+ ],
+ "mischbrot": [
+  50,
+  0,
+  "Scheibe",
+  "Scheiben"
+ ],
+ "banane": [
+  110,
+  0,
+  "Banane",
+  "Bananen"
+ ],
+ "apfel": [
+  130,
+  0,
+  "Apfel",
+  "Äpfel"
+ ],
+ "knaeckebrot": [
+  10,
+  0,
+  "Scheibe",
+  "Scheiben"
+ ],
+ "paprika": [
+  150,
+  0,
+  "Paprika",
+  "Paprika"
+ ],
+ "gurke": [
+  400,
+  0,
+  "Gurke",
+  "Gurken"
+ ],
+ "tomaten": [
+  100,
+  0,
+  "Tomate",
+  "Tomaten"
+ ],
+ "zwiebel": [
+  90,
+  0,
+  "Zwiebel",
+  "Zwiebeln"
+ ],
+ "kartoffeln": [
+  120,
+  0,
+  "Kartoffel",
+  "Kartoffeln"
+ ],
+ "mango": [
+  220,
+  0,
+  "Mango",
+  "Mangos"
+ ],
+ "avocado": [
+  150,
+  0,
+  "Avocado",
+  "Avocados"
+ ],
+ "birne": [
+  150,
+  0,
+  "Birne",
+  "Birnen"
+ ],
+ "pfirsich": [
+  130,
+  0,
+  "Pfirsich",
+  "Pfirsiche"
+ ],
+ "orange": [
+  150,
+  0,
+  "Orange",
+  "Orangen"
+ ],
+ "kiwi": [
+  75,
+  0,
+  "Kiwi",
+  "Kiwis"
+ ],
+ "moehre": [
+  80,
+  0,
+  "Möhre",
+  "Möhren"
+ ],
+ "zucchini": [
+  250,
+  0,
+  "Zucchini",
+  "Zucchini"
+ ],
+ "aubergine": [
+  300,
+  0,
+  "Aubergine",
+  "Auberginen"
+ ],
+ "brokkoli": [
+  400,
+  0,
+  "Brokkoli",
+  "Brokkoli"
+ ],
+ "lauch": [
+  200,
+  0,
+  "Stange",
+  "Stangen"
+ ]
+}
