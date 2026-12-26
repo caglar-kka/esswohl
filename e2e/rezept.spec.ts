@@ -1,3 +1,4 @@
+import { neuLaden } from './hilfen';
 import { expect, test, type Page } from '@playwright/test';
 
 /** Nichts läuft seitlich über; dazu ein Bild in 390 px */
@@ -120,7 +121,7 @@ test('Rezept ändern, als Favorit merken und wiederfinden', async ({ page }) => 
 
   await knopf('Deine Favoriten', true).click();
   await expect(page.getByRole('heading', { name: 'Deine Favoriten' })).toBeVisible();
-  await page.reload();
+  await neuLaden(page);
   await knopf('Deine Favoriten', true).click();
   await expect(page.getByRole('heading', { name: 'Von dir' })).toBeVisible();
   await expect(knopf(`Favorit: ${gespeichert}`)).toHaveAttribute('aria-pressed', 'true');

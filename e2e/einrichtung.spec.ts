@@ -1,3 +1,4 @@
+import { neuLaden } from './hilfen';
 import { expect, test } from '@playwright/test';
 
 // Nur diese eine Funktion aus Node; dafür kein eigenes Typpaket
@@ -40,7 +41,7 @@ test('Einrichtung mit Diabetes Typ 2 bleibt erhalten, Sicherung geht hin und zur
   await page.getByRole('button', { name: 'Zu meinem Tag' }).click();
   await expect(page.getByRole('heading', { name: 'Dein Tag' })).toBeVisible();
 
-  await page.reload();
+  await neuLaden(page);
   await expect(page.getByRole('heading', { name: 'Dein Tag' })).toBeVisible();
   await page.getByRole('button', { name: 'Mein Plan' }).click();
   await expect(dialog.getByText('Auf Diabetes eingestellt (Typ 2)')).toBeVisible();
@@ -69,7 +70,7 @@ test('Einrichtung mit Diabetes Typ 2 bleibt erhalten, Sicherung geht hin und zur
   await page.locator('#datei').setInputFiles(datei);
   await dialog.getByRole('button', { name: 'Ja, ersetzen' }).click();
   await expect(page.getByRole('heading', { name: 'Dein Tag' })).toBeVisible();
-  await page.reload();
+  await neuLaden(page);
   await page.getByRole('button', { name: 'Mein Plan' }).click();
   await expect(dialog.getByText('Auf Diabetes eingestellt (Typ 2)')).toBeVisible();
 

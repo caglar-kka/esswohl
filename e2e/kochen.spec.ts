@@ -1,3 +1,4 @@
+import { neuLaden } from './hilfen';
 import { expect, test, type Page } from '@playwright/test';
 
 /** Kein kaputter Text und nichts, das seitlich über den Rand läuft */
@@ -89,7 +90,7 @@ test('kochen, Woche tauschen und Einkauf bleiben erhalten', async ({ page }) => 
   await knopf('Gekauftes als „zu Hause“ merken').click();
   await expect(page.getByText('Noch leer.')).toBeVisible();
 
-  await page.reload();
+  await neuLaden(page);
   await knopf('Einkauf', true).click();
   await expect(page.locator('[data-a=aisle][data-v=home] .cnt')).toHaveText(String(anzahl));
   await knopf('Vorschläge', true).click();

@@ -1,3 +1,4 @@
+import { neuLaden } from './hilfen';
 import { expect, test } from '@playwright/test';
 
 test('Zutatenauswahl, Mahlzeit aus dem Plus-Fenster und Rückgängig', async ({ page }) => {
@@ -71,7 +72,7 @@ test('Zutatenauswahl, Mahlzeit aus dem Plus-Fenster und Rückgängig', async ({ 
 
   // Am nächsten Tag ist die Auswahl leer
   await page.clock.setSystemTime(new Date('2026-01-06T08:00:00'));
-  await page.reload();
+  await neuLaden(page);
   await page.locator('[data-a=kochen]').click();
   await expect(page.getByRole('heading', { name: 'Was hast du zu Hause?' })).toBeVisible();
   await page.locator('[data-a=mk][data-v=teller]').click();

@@ -1,3 +1,4 @@
+import { neuLaden } from './hilfen';
 import { expect, test } from '@playwright/test';
 
 test('eintragen, ändern, löschen, Wasser und Gewicht bleiben erhalten', async ({ page }) => {
@@ -64,7 +65,7 @@ test('eintragen, ändern, löschen, Wasser und Gewicht bleiben erhalten', async 
   await dialog.getByRole('button', { name: 'Ja, stimmt' }).click();
   await expect(dialog).toBeHidden();
 
-  await page.reload();
+  await neuLaden(page);
   await expect(page.getByRole('heading', { name: 'Dein Tag' })).toBeVisible();
   await expect(page.getByText('2 von', { exact: false }).first()).toBeVisible();
   await expect(page.getByRole('button', { name: /Dein Fortschritt/ })).toBeVisible();
